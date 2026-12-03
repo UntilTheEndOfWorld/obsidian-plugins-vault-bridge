@@ -413,3 +413,57 @@
 .vb-card .setting-item + .setting-item {
 	border-top: 1px solid var(--background-modifier-border);
 }
+
+.vb-guide-modal-window {
+	width: min(760px, 94vw);
+}
+
+.vb-guide-lead,
+.vb-guide-steps li {
+	line-height: 1.5;
+}
+
+.vb-guide-lead {
+	margin: 0 0 0.75rem;
+	color: var(--text-muted);
+}
+
+.vb-guide-steps {
+	margin: 0 0 0.35rem;
+	padding-left: 1.25rem;
+}
+
+.vb-guide-steps li {
+	margin: 0 0 0.85rem;
+}
+
+.vb-guide-steps p {
+	margin: 0 0 0.45rem;
+}
+
+.vb-guide-subtitle {
+	margin: 0.35rem 0 0.45rem;
+	font-size: 1rem;
+}
+
+.vb-guide-shot {
+	display: block;
+	width: 100%;
+	max-height: 420px;
+	object-fit: contain;
+	object-position: top center;
+	border-radius: 8px;
+	border: 1px solid var(--background-modifier-border);
+	background: var(--background-primary);
+}
+
+.vb-guide-shot-phone {
+	width: min(100%, 320px);
+	margin-inline: auto;
+}
+
+.vb-guide-missing {
+	margin: 0.25rem 0 0;
+	font-size: 0.8rem;
+	color: var(--text-warning);
+}

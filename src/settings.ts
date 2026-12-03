@@ -6,6 +6,8 @@ import { isBindClaimed } from './api';
 
 import { TopicProfileModal } from './topic-profile-modal';
 
+import { openBindGuide } from './bind-guide-modal';
+
 import {
 
 	createTopicProfileId,
@@ -216,6 +218,14 @@ export class SyncBridgeSettingTab extends PluginSettingTab {
 
 		new Setting(bindBox)
 			.setName('配对码')
+			.addButton((btn) =>
+				btn
+					.setButtonText('使用说明')
+					.setTooltip('查看怎么绑定、怎么使用')
+					.onClick(() => {
+						openBindGuide(this.app);
+					}),
+			)
 			.addButton((btn) =>
 				btn
 					.setButtonText(this.plugin.isPaired() ? '重新生成配对码' : '生成配对码')
