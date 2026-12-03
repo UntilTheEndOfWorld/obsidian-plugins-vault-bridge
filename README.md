@@ -34,7 +34,7 @@ If you use [BRAT](https://github.com/TfTHacker/obsidian42-brat), add `UntilTheEn
 ## Usage
 
 1. Open **Settings → SyncBridge** and confirm the service URL (default `https://lycc.ltd/jx_slr_api`).
-2. Select **Generate pairing code**, then claim that code in the WeChat Mini Program **同步文本助手**. Select **使用说明** next to the pairing code for the illustrated steps.
+2. Select **Generate pairing code**, then claim that code in the WeChat Mini Program **SyncBridge-同步助手**. Select **使用说明** next to the pairing code for the illustrated steps.
 3. Once paired, click the link icon in the ribbon or run **Pull pending links** from the command palette.
 4. Notes are written to the archive folder; run **Organize WeChat notes** afterwards to re-sort existing notes using your current rules.
 
@@ -114,7 +114,7 @@ Built on the [Obsidian sample plugin](https://github.com/obsidianmd/obsidian-sam
 ### 怎么绑定
 
 1. 在 Obsidian 的 SyncBridge 设置里先点击 **生成配对码**。
-2. 微信搜索小程序：同步文本助手。
+2. 微信搜索小程序：SyncBridge-同步助手。
 3. 输入 Obsidian 的配对码即可配对。
 
 配对码旁边的 **使用说明** 会打开同样的图文步骤。绑定后在小程序保存文章，回到 Obsidian 拉取即可。

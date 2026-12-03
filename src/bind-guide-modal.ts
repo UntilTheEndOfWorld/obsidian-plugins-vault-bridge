@@ -16,7 +16,7 @@ const BIND_STEPS: GuideStep[] = [
 		imageAlt: 'Obsidian 中生成配对码',
 	},
 	{
-		text: '打开微信，搜索小程序：同步文本助手。',
+		text: '打开微信，搜索小程序：SyncBridge-同步助手。',
 	},
 	{
 		text: '在小程序里输入 Obsidian 的配对码，点击「确认绑定」即可配对。',
@@ -43,7 +43,7 @@ export class BindGuideModal extends Modal {
 
 		contentEl.createEl('p', {
 			cls: 'vb-guide-lead',
-			text: '先在 Obsidian 生成配对码，再到微信小程序「同步文本助手」里输入完成绑定。',
+			text: '先在 Obsidian 生成配对码，再到微信小程序「SyncBridge-同步助手」里输入完成绑定。',
 		});
 
 		this.renderSteps(contentEl, BIND_STEPS);
