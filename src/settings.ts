@@ -8,6 +8,8 @@ import { TopicProfileModal } from './topic-profile-modal';
 
 import { openBindGuide } from './bind-guide-modal';
 
+import { openAuthorWechat } from './author-wechat-modal';
+
 import {
 
 	createTopicProfileId,
@@ -283,7 +285,7 @@ export class SyncBridgeSettingTab extends PluginSettingTab {
 		let inviteDraft = '';
 		new Setting(card)
 			.setName('激活码')
-			.setDesc('如果需要激活码，请添加微信liangyuanc，请注明来意：需要激活码，激活后在有效期内无限保存/同步，到期恢复每日限制篇数')
+			.setDesc('激活后在有效期内无限保存/同步，到期恢复每日限制篇数。如需激活码，请点击下方「添加微信」。')
 			.addText((t) =>
 				t.setPlaceholder('OBSYNCVIP-XXXXXXXX').onChange((v) => {
 					inviteDraft = (v || '').trim();
@@ -307,6 +309,15 @@ export class SyncBridgeSettingTab extends PluginSettingTab {
 						console.error('[SyncBridge] 激活邀请码失败', e);
 						new Notice(`激活失败：${e instanceof Error ? e.message : String(e)}`);
 					}
+				}),
+			);
+
+		new Setting(card)
+			.setName('添加微信')
+			.setDesc('扫码添加作者微信')
+			.addButton((btn) =>
+				btn.setButtonText('添加微信').onClick(() => {
+					openAuthorWechat(this.app);
 				}),
 			);
 

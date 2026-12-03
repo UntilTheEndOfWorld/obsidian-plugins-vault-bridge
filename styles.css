@@ -467,3 +467,22 @@
 	font-size: 0.8rem;
 	color: var(--text-warning);
 }
+
+.vb-wechat-modal {
+	text-align: center;
+}
+
+.vb-wechat-qr {
+	display: block;
+	width: min(100%, 320px);
+	margin: 0 auto 0.75rem;
+	border-radius: 8px;
+	background: var(--background-primary);
+}
+
+.vb-wechat-tip {
+	margin: 0;
+	font-size: 0.82rem;
+	line-height: 1.45;
+	color: var(--text-muted);
+}
