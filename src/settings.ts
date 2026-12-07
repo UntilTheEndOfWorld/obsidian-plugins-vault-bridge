@@ -236,14 +236,14 @@ export class SyncBridgeSettingTab extends PluginSettingTab {
 		bindBox.createEl('p', {
 			cls: 'vb-bind-hint',
 			text: this.plugin.isPaired()
-				? '已配对。重新生成配对码会使旧 Token 作废，需在「SyncBridge-同步助手」小程序重新认领并换发新 Token。'
-				: '生成 6 位配对码，在手机「SyncBridge-同步助手」小程序中输入完成绑定。',
+				? `已配对（${Platform.isMobile ? '手机端' : '电脑端'}）。重新生成只作废这一端，另一端不受影响。`
+				: `当前是${Platform.isMobile ? '手机端' : '电脑端'}。生成的 6 位绑定码只绑定这一端，请填到小程序对应的输入框。电脑和手机没有官方同步时要各生成一次。`,
 		});
 
 		if (this.plugin.isPaired()) {
 			bindBox.createDiv({
 				cls: 'vb-bind-status',
-				text: `配对码 ${this.plugin.settings.bindCode} · 已持有 Access Token`,
+				text: `${Platform.isMobile ? '手机端' : '电脑端'}配对码 ${this.plugin.settings.bindCode} · 已持有 Access Token`,
 			});
 		}
 
@@ -707,9 +707,9 @@ export class SyncBridgeSettingTab extends PluginSettingTab {
 
 		this.actionButton(
 			grid,
-			'解除本地配对',
+			'解除本端配对',
 			this.plugin.isPaired()
-				? '请求服务端解绑并清除本库 Token，之后需重新生成配对码'
+				? '只解除当前这台电脑或手机。另一端继续同步，本端需重新生成绑定码'
 				: '需先完成配对后才可解除',
 			async () => {
 				if (!this.plugin.isPaired() || this.unbinding) {
@@ -721,7 +721,7 @@ export class SyncBridgeSettingTab extends PluginSettingTab {
 					await this.plugin.unbindBinding();
 					this.bindCode = '';
 					this.bindStatus = '';
-					new Notice('已解除配对，请重新生成配对码');
+					new Notice('已解除本端配对，另一端不受影响');
 				} catch (e) {
 					const msg = e instanceof Error ? e.message : String(e);
 					console.error('[SyncBridge] 解除配对失败', e);

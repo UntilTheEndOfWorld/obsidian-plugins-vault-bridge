@@ -11,7 +11,7 @@ interface GuideStep {
 
 const BIND_STEPS: GuideStep[] = [
 	{
-		text: '在 Obsidian 里先点击「生成配对码」，得到 6 位配对码。',
+		text: '在这台电脑或手机的 Obsidian 里点击「生成配对码」。电脑和手机各有一个 6 位码，互不影响。',
 		image: obsidianPairShot,
 		imageAlt: 'Obsidian 中生成配对码',
 	},
@@ -19,7 +19,7 @@ const BIND_STEPS: GuideStep[] = [
 		text: '打开微信，搜索小程序：SyncBridge-同步助手。',
 	},
 	{
-		text: '在小程序里输入 Obsidian 的配对码，点击「确认绑定」即可配对。',
+		text: '在小程序里把电脑端码、手机端码分别填进对应输入框。绑完一端后，还可以继续绑另一端。',
 		image: miniprogramPairShot,
 		imageAlt: '微信小程序输入配对码',
 		imageClass: 'vb-guide-shot-phone',

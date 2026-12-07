@@ -5,12 +5,14 @@ export interface BindStartResponse {
 	bindCode: string;
 	userId: string;
 	status: string;
+	clientType?: 'pc' | 'mobile' | string;
 	tip?: string;
 }
 
 export interface BindStatusResponse {
 	status: 'pending' | 'claimed' | 'confirmed' | 'unbound' | 'invalid' | 'expired';
 	bindCode?: string;
+	clientType?: 'pc' | 'mobile' | string;
 	userId?: string;
 	accessToken?: string;
 	/** 旧后端字段，等同 accessToken */

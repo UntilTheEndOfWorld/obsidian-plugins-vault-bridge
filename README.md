@@ -113,9 +113,9 @@ Built on the [Obsidian sample plugin](https://github.com/obsidianmd/obsidian-sam
 
 ### 怎么绑定
 
-1. 在 Obsidian 的 SyncBridge 设置里先点击 **生成配对码**。
+1. 在这台电脑或手机的 Obsidian 里点击 **生成配对码**。电脑和手机各有一个码，互不影响。
 2. 微信搜索小程序：SyncBridge-同步助手。
-3. 输入 Obsidian 的配对码即可配对。
+3. 把电脑端码、手机端码分别填进对应输入框。绑完一端后还可以继续绑另一端。解除绑定只解除这一端。
 
 配对码旁边的 **使用说明** 会打开同样的图文步骤。绑定后在小程序保存文章，回到 Obsidian 拉取即可。
 

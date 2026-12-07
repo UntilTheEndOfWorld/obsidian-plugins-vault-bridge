@@ -1,5 +1,6 @@
 import {
 	Notice,
+	Platform,
 	Plugin,
 	normalizePath,
 } from 'obsidian';
@@ -40,6 +41,15 @@ import {
 
 function createDeviceId(): string {
 	return `vb_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+}
+
+/** 没有 Obsidian 官方同步时，电脑库和手机库是两套库，绑定码按端分开。 */
+export function currentClientType(): 'pc' | 'mobile' {
+	return Platform.isMobile ? 'mobile' : 'pc';
+}
+
+export function currentClientLabel(): string {
+	return currentClientType() === 'mobile' ? '手机端' : '电脑端';
 }
 
 export default class SyncBridgePlugin extends Plugin {
@@ -157,6 +167,8 @@ export default class SyncBridgePlugin extends Plugin {
 			deviceId: this.settings.deviceId,
 			deviceName: this.settings.deviceName || 'Obsidian',
 			vaultName: this.app.vault.getName(),
+			clientType: currentClientType(),
+			platform: currentClientType(),
 		};
 		const res = await apiRequest<BindStartResponse>(this.settings.apiBaseUrl, '/api/obsync/bind/start', {
 			method: 'POST',
@@ -199,7 +211,7 @@ export default class SyncBridgePlugin extends Plugin {
 						await this.saveSettings();
 						window.clearInterval(this.bindingPollInterval);
 						this.bindingPollInterval = undefined;
-						new Notice('SyncBridge 配对成功，请手动拉取链接');
+						new Notice(`SyncBridge ${currentClientLabel()}配对成功，请手动拉取链接`);
 					}
 					if (
 						status?.status === 'invalid' ||
@@ -246,6 +258,7 @@ export default class SyncBridgePlugin extends Plugin {
 			await apiRequest(this.settings.apiBaseUrl, '/api/obsync/bind/unbind', {
 				method: 'POST',
 				accessToken,
+				body: { clientType: currentClientType() },
 			});
 		} catch (error) {
 			const msg = error instanceof Error ? error.message : String(error);
