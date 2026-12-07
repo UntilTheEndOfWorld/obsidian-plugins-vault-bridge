@@ -10,12 +10,36 @@
 
 .vb-hero {
 	position: relative;
-	padding: 1.4rem 1.35rem 1.2rem;
+	display: flex;
+	align-items: center;
+	gap: 1.05rem;
+	padding: 0.85rem 1.2rem 0.85rem 0.85rem;
 	margin: 0 0 var(--vb-card-gap);
 	border-radius: 14px;
 	background: linear-gradient(135deg, var(--vb-accent-soft) 0%, transparent 55%),
 		var(--background-secondary);
 	border: 1px solid var(--vb-border);
+}
+
+.vb-hero-art {
+	flex: 0 1 248px;
+	width: 38%;
+	min-width: 148px;
+	max-width: 268px;
+}
+
+.vb-hero-art-img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 10px;
+	border: 1px solid var(--vb-border);
+	object-fit: cover;
+}
+
+.vb-hero-copy {
+	flex: 1 1 auto;
+	min-width: 0;
 }
 
 .vb-hero-badge {
@@ -49,7 +73,6 @@
 	font-size: 0.88rem;
 	line-height: 1.55;
 	color: var(--text-muted);
-	max-width: 36rem;
 }
 
 .vb-hero-meta {
@@ -135,6 +158,18 @@
 @media (max-width: 520px) {
 	.vb-settings-root {
 		padding: 1.5rem 0.25rem 1rem;
+	}
+
+	.vb-hero {
+		flex-direction: column;
+		align-items: stretch;
+		padding: 0.75rem;
+	}
+
+	.vb-hero-art {
+		width: 100%;
+		max-width: none;
+		flex-basis: auto;
 	}
 
 	.vb-bind-code {

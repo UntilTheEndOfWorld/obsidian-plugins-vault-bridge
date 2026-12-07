@@ -10,6 +10,8 @@ import { openBindGuide } from './bind-guide-modal';
 
 import { openAuthorWechat } from './author-wechat-modal';
 
+import heroPlatforms from '../assets/hero-platforms.jpg';
+
 import {
 
 	createTopicProfileId,
@@ -123,27 +125,54 @@ export class SyncBridgeSettingTab extends PluginSettingTab {
 
 		const hero = root.createDiv({ cls: 'vb-hero' });
 
-		hero.createDiv({
+		this.renderHeroArt(hero);
+
+		const copy = hero.createDiv({ cls: 'vb-hero-copy' });
+
+		copy.createDiv({
 			cls: 'vb-hero-badge',
 			text: this.plugin.isPaired() ? '已配对' : '待配对',
 		});
 
-		addSettingsHeading(hero, 'SyncBridge', 'vb-hero-title');
+		addSettingsHeading(copy, 'SyncBridge', 'vb-hero-title');
 
-		hero.createEl('p', {
+		copy.createEl('p', {
 			cls: 'vb-hero-desc',
 			text: '将微信/腾讯云/阿里云/小红书等链接桥接到本笔记库（SyncBridge-同步助手小程序拉取）。',
 		});
 
 		if (this.plugin.isPaired()) {
-			const meta = hero.createDiv({ cls: 'vb-hero-meta' });
-			meta.createSpan({ text: `设备 · ${this.plugin.settings.deviceName}` });
-			meta.createSpan({ text: `库 · ${this.app.vault.getName()}` });
-			meta.createSpan({ text: `码 · ${this.plugin.settings.bindCode}` });
+			const meta = copy.createDiv({ cls: 'vb-hero-meta' });
+			const deviceName = (this.plugin.settings.deviceName || '').trim() || 'Obsidian';
+			const vaultName = this.app.vault?.getName() || '';
+			const bindCode = (this.plugin.settings.bindCode || '').trim();
+			meta.createSpan({ text: `设备 · ${deviceName}` });
+			if (vaultName) {
+				meta.createSpan({ text: `库 · ${vaultName}` });
+			}
+			if (bindCode) {
+				meta.createSpan({ text: `码 · ${bindCode}` });
+			}
 			if (this.plugin.settings.unlimited) {
 				meta.createSpan({ text: '会员 · 无限额度' });
 			}
 		}
+
+	}
+
+	private renderHeroArt(hero: HTMLElement): void {
+
+		if (!heroPlatforms) {
+			return;
+		}
+
+		const art = hero.createDiv({ cls: 'vb-hero-art' });
+		const img = art.createEl('img', { cls: 'vb-hero-art-img' });
+		img.alt = '支持微信公众号、小红书、阿里云社区等平台同步';
+		img.src = heroPlatforms;
+		img.addEventListener('error', () => {
+			art.remove();
+		});
 
 	}
 
